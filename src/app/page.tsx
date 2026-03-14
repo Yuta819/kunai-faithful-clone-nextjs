@@ -1,7 +1,14 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { Yuji_Syuku } from "next/font/google";
 import { type PropsWithChildren, useRef, useState } from "react";
 import styles from "./page.module.css";
@@ -12,224 +19,203 @@ const yujiSyuku = Yuji_Syuku({
   variable: "--font-yuji-syuku",
 });
 
-const works = [
+const whatCards = [
   {
-    id: "hanami",
-    japanese: "花見",
-    title: "HANAMI",
-    meta: "Web Design, Visual Identity",
+    title: "Spot the truck",
     description:
-      "A light-soaked editorial presence balancing blossom softness with rigid composition and sharp product framing.",
-    primaryImage:
-      "https://framerusercontent.com/images/SQ5BudNYn5FglaWDwM181AeVQl8.png?width=640&height=857",
-    secondaryImage:
-      "https://framerusercontent.com/images/aLkJACrBu25Jyoi6xzNNeYSWxk.png?width=1456&height=816",
+      "NINJA POTATO appears where travelers already wander: crossings, temple streets, river walks, and evening events.",
   },
   {
-    id: "ronin",
-    japanese: "浪人",
-    title: "RONIN",
-    meta: "Portfolio Design, Branding",
+    title: "Eat the star",
     description:
-      "An austere portfolio system with controlled contrast, textured device frames, and ceremonial spacing.",
-    primaryImage:
-      "https://framerusercontent.com/images/C1eejCrklNhaxj1CHT89UtMJBw.png?width=904&height=1200",
-    secondaryImage:
-      "https://framerusercontent.com/images/N9pHJ01rqLHlReCWVJBFXFSp0A.png?width=904&height=1200",
+      "Every fry is cut like a shuriken, crisp outside, fluffy inside, and built to feel playful in one glance and one bite.",
   },
   {
-    id: "yami",
-    japanese: "闇",
-    title: "YAMI",
-    meta: "Web Design, Sound Branding",
+    title: "Share the proof",
     description:
-      "A darker art direction with stark imagery, spacious rhythm, and graphic panels that feel like cut steel.",
-    primaryImage:
-      "https://framerusercontent.com/images/kuHNBwLrh7crb9VYL46Ndp1TtBI.png?width=1500&height=1000",
-    secondaryImage:
-      "https://framerusercontent.com/images/kZsQ7RU5BGWjnCYdo95ejL63yw.png?width=640&height=800",
-  },
-  {
-    id: "enso",
-    japanese: "円相",
-    title: "ENSO",
-    meta: "Website Redesign, Identity System",
-    description:
-      "A restrained redesign using sacred geometry, sculptural photography, and monolithic red accents.",
-    primaryImage:
-      "https://framerusercontent.com/images/BUndDhjNivAV4FZxADynFwdz1Q.png?width=1200&height=1097",
-    secondaryImage:
-      "https://framerusercontent.com/images/XiTByEqEBV8HUoc6seqzhdw9qDs.png?width=1500&height=1991",
+      "The brand is designed for that moment when someone asks, “Where did you find that?” and you get to point them toward the truck.",
   },
 ];
 
-const processSteps = [
+const menuItems = [
   {
-    japanese: "見極め",
-    english: "Discovery",
+    id: "shadow-star-classic",
+    japanese: "定番",
+    title: "SHADOW STAR CLASSIC",
+    meta: "Sea Salt / Ketchup Red",
     description:
-      "Every blade begins with understanding its purpose. We start by learning your brand, audience, and the message you want to sharpen into form.",
+      "The signature shuriken fries with smoky sea salt, bright ketchup, and the clean crunch first-time visitors remember.",
+    price: "¥850",
+    primaryImage:
+      "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1400&q=80",
+    secondaryImage:
+      "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=600&q=80",
   },
   {
-    japanese: "構想",
-    english: "Strategy",
+    id: "tokyo-fire-dust",
+    japanese: "辛口",
+    title: "TOKYO FIRE DUST",
+    meta: "Chili Soy / Wasabi Mint",
     description:
-      "We define the structure, pacing, and emotion of the experience so every interaction feels deliberate and impossible to misread.",
+      "A bold tourist favorite with chili soy seasoning and a cool wasabi-mint dip that lands spicy, then bright.",
+    price: "¥930",
+    primaryImage:
+      "https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=1400&q=80",
+    secondaryImage:
+      "https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=600&q=80",
   },
   {
-    japanese: "設計",
-    english: "Design",
+    id: "fuji-cheese-snow",
+    japanese: "人気",
+    title: "FUJI CHEESE SNOW",
+    meta: "Cheese / Nori Dust",
     description:
-      "Layouts, typography, and imagery are composed like artifacts. Each component is tuned for both tension and clarity.",
+      "Golden fries covered with soft cheese powder and nori sparkle, built for photos and easy sharing on the move.",
+    price: "¥980",
+    primaryImage:
+      "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=1400&q=80",
+    secondaryImage:
+      "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=600&q=80",
   },
   {
-    japanese: "研磨",
-    english: "Refinement",
+    id: "midnight-truffle-drop",
+    japanese: "夜限定",
+    title: "MIDNIGHT TRUFFLE DROP",
+    meta: "Truffle / Garlic Butter",
     description:
-      "Feedback becomes a whetstone. We tighten transitions, spacing, and states until the product feels inevitable.",
-  },
-  {
-    japanese: "解放",
-    english: "Launch",
-    description:
-      "The release is measured, balanced, and prepared to endure. What goes live feels crafted rather than merely published.",
+      "Our evening special for night markets and riverside walks, rich with truffle aroma and a buttery finish.",
+    price: "¥1,180",
+    primaryImage:
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1400&q=80",
+    secondaryImage:
+      "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=80",
   },
 ];
 
-const services = [
+const routeStops = [
   {
-    number: "一",
-    title: "Interface Design",
+    time: "11:30",
+    area: "Shibuya Scramble Edge",
+    note: "2 minutes from Hachiko Square",
     description:
-      "Visually clean, highly functional interfaces built to make each action feel intentional and composed.",
-    image:
-      "https://framerusercontent.com/images/fwQ40gdHq90aWhGGqHGylN32M.png?width=1312&height=928",
+      "The lunch drop for first-day visitors who want something fast, fun, and unmistakably Tokyo before the crossing crowds peak.",
   },
   {
-    number: "二",
-    title: "Web Development",
+    time: "15:30",
+    area: "Asakusa Temple Walk",
+    note: "Near the river-side approach",
     description:
-      "Production-ready builds with dense detail, responsive behavior, and fast transitions that stay elegant under pressure.",
-    image:
-      "https://framerusercontent.com/images/By5VessfqqpaxUE1whzXu1f3TU.png?width=1643&height=1284",
+      "An afternoon stop made for travelers who leave Senso-ji and want a playful snack without losing sightseeing momentum.",
   },
   {
-    number: "三",
-    title: "Framer Prototyping",
+    time: "19:00",
+    area: "Tokyo Skytree Night Pop-Up",
+    note: "Look for the gold lantern sign",
     description:
-      "Rapid motion studies, immersive prototype flows, and interaction systems designed to feel tactile from the first pass.",
-    image:
-      "https://framerusercontent.com/images/Ip9Wd8xsCF8MwRP2UB0CRXI.png?width=1643&height=1284",
-  },
-  {
-    number: "四",
-    title: "Design Systems",
-    description:
-      "Flexible components, type scales, and surface rules that keep bold art direction from collapsing at scale.",
-    image:
-      "https://framerusercontent.com/images/e6ojUMZrT1ymAF2uL7CUuTlsHT4.png?width=1024&height=1056",
-  },
-  {
-    number: "五",
-    title: "Brand Touch UI",
-    description:
-      "Identity cues are woven into motion, spacing, and component rhythm so the interface speaks in one consistent voice.",
-    image:
-      "https://framerusercontent.com/images/IaO13eteDl9kVaNrtMcstEurEw.png?width=640&height=320",
-  },
-  {
-    number: "六",
-    title: "Interaction & Motion",
-    description:
-      "Scroll choreography, hover states, and reveal patterns that add gravity without slowing the page down.",
-    image:
-      "https://framerusercontent.com/images/BO08vtcIBj2aB5xjY3O2ChxvE4.png?width=640&height=800",
+      "Our evening truck turns into a photo beacon, pulling in couples, families, and groups looking for a memorable night bite.",
   },
 ];
 
-const reviews = [
+const reasons = [
   {
-    quote:
-      "The build is sharp, seamless, and full of presence. Visitors stay longer and engage deeper. This is forged storytelling, not just design.",
-    name: "Darius Fen",
-    role: "Web Consultant",
+    number: "01",
+    title: "Easy to spot",
+    description:
+      "A black-and-gold truck, lantern glow, and shuriken silhouette make the brand visible even in crowded tourist zones.",
+    detail:
+      "Visitors do not need to decode the brand. One glance tells them it is playful, Japanese, and photo-worthy.",
+    image:
+      "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1400&q=80",
   },
   {
-    quote:
-      "The identity we now carry feels carved, not styled. The presence is magnetic, bold, deliberate, and impossible to ignore.",
-    name: "Arden Mira",
-    role: "Creative Director",
+    number: "02",
+    title: "Easy to order",
+    description:
+      "English-first copy, simple flavor names, and visual menu logic remove hesitation for short-stay travelers.",
+    detail:
+      "The website and the truck both speak the same language: clear picks, clear spice level, clear price.",
+    image:
+      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80",
   },
   {
-    quote:
-      "This work has weight. It does not just look good, it resonates. The design feels inevitable, like it was always meant to exist.",
-    name: "Jonas Keller",
-    role: "Brand Strategist",
+    number: "03",
+    title: "Easy to share",
+    description:
+      "Shuriken fries look unusual in the hand, on camera, and in motion, which turns every order into discoverable content.",
+    detail:
+      "The product is the souvenir moment: quick to post, easy to remember, and easy to recommend to other travelers.",
+    image:
+      "https://images.unsplash.com/photo-1517999144091-3d9dca6d1e43?auto=format&fit=crop&w=1400&q=80",
   },
   {
-    quote:
-      "The result does not sit on a screen. It glows. It has depth, dimension, and soul, like a crafted relic designed to endure.",
-    name: "Sofia Arendt",
-    role: "Entrepreneur",
+    number: "04",
+    title: "Easy to revisit",
+    description:
+      "A moving route, live-style updates, and event drops give tourists a reason to check again before they leave Japan.",
+    detail:
+      "NINJA POTATO is designed as a collectible street-food encounter, not just a one-off snack stand.",
+    image:
+      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=80",
+  },
+];
+
+const galleryItems = [
+  {
+    title: "Golden crunch at blue hour",
+    caption: "Best eaten while the city turns neon.",
+    image:
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80",
   },
   {
-    quote:
-      "This is more than presence online. It is identity forged in light. The work feels elemental, precise, and unforgettable.",
-    name: "Leon Richter",
-    role: "CEO",
+    title: "Truck drop in a busy street",
+    caption: "Follow the lantern, follow the line.",
+    image:
+      "https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    title: "Shuriken stack close-up",
+    caption: "The shape is the souvenir.",
+    image:
+      "https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    title: "Night market energy",
+    caption: "Small queue, big reaction.",
+    image:
+      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80",
   },
 ];
 
 const faqs = [
   {
-    question: "What types of properties do you offer?",
+    question: "Is the website aimed at foreign visitors?",
     answer:
-      "We specialize in luxury rentals, residential properties, and investment-grade real estate in top-tier European cities, including Spain, Portugal, and Switzerland.",
+      "Yes. The site is written for travelers who want a quick read on what NINJA POTATO is, what to order, and where the truck appears next.",
   },
   {
-    question: "How do I start the property buying process?",
+    question: "How spicy is Tokyo Fire Dust?",
     answer:
-      "You can begin by scheduling a consultation with our team, where we assess your needs and guide you through the properties that best fit your goals.",
+      "It is medium-spicy for most visitors. If you want something safer, start with Shadow Star Classic or Fuji Cheese Snow.",
   },
   {
-    question: "Do you offer relocation services?",
+    question: "Do you have vegetarian options?",
     answer:
-      "Yes. We provide full relocation support, from accommodation guidance to practical setup details, so the transition feels smooth from day one.",
+      "Yes. Several menu items are vegetarian-friendly, and each truck menu clearly marks what is vegetarian and what contains fish-based seasoning.",
   },
   {
-    question: "What are all the areas you guys cover?",
+    question: "Can I pay by card or mobile wallet?",
     answer:
-      "We focus on prime locations in Spain, Portugal, Switzerland, and Germany, with an emphasis on high-demand neighborhoods and enduring value.",
+      "Yes. NINJA POTATO is designed for travelers on the move, so the truck accepts major card and cashless payment methods.",
   },
   {
-    question: "Do you manage properties on behalf of owners?",
+    question: "How do I find the truck on the day?",
     answer:
-      "Yes. Management includes tenant handling, maintenance coordination, reporting, and the day-to-day oversight needed for passive ownership.",
+      "Check the route section on the site or Instagram before you head out. Tourist-heavy stops and event appearances are updated there first.",
   },
   {
-    question: "How do I schedule a viewing?",
+    question: "Can hotels, festivals, or events book the truck?",
     answer:
-      "Reach out through the site or contact form and we can arrange either an in-person visit or a high-quality virtual viewing at your convenience.",
-  },
-  {
-    question: "Are the properties listed for sale or for rent?",
-    answer:
-      "We offer a mix of both. The portfolio is curated for buyers seeking long-term value as well as clients searching for premium rental homes.",
-  },
-  {
-    question: "How can I sell my property with you?",
-    answer:
-      "Our team evaluates the property, prepares a market assessment, and guides the entire process from positioning and listing through to closing.",
-  },
-  {
-    question: "What’s the best way to contact you?",
-    answer:
-      "Use the website form, email, or phone. We handle quick questions and in-depth consultations through the same studio channel.",
-  },
-  {
-    question: "Can I request a virtual tour?",
-    answer:
-      "Absolutely. We create high-quality virtual tours for select properties so you can evaluate spaces remotely without losing context.",
+      "Yes. We book pop-ups for tourism campaigns, hotel activations, brand launches, and public events that want something easy to find and easy to remember.",
   },
 ];
 
@@ -263,61 +249,58 @@ function Reveal({
 }
 
 export default function Home() {
-  const [activeService, setActiveService] = useState(0);
+  const [activeReason, setActiveReason] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
-  const [darkMode, setDarkMode] = useState(false);
   const heroRef = useRef<HTMLElement | null>(null);
-  const processRef = useRef<HTMLElement | null>(null);
+  const routeRef = useRef<HTMLElement | null>(null);
 
   const { scrollYProgress } = useScroll();
   const { scrollYProgress: heroProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end end"],
   });
-  const { scrollYProgress: processProgress } = useScroll({
-    target: processRef,
+  const { scrollYProgress: routeProgress } = useScroll({
+    target: routeRef,
     offset: ["start 85%", "end 35%"],
   });
 
-  const leftBranchY = useTransform(heroProgress, [0, 1], ["-2%", "16%"]);
-  const leftBranchX = useTransform(heroProgress, [0, 1], ["-2%", "-8%"]);
-  const rightBranchY = useTransform(heroProgress, [0, 1], ["-1%", "14%"]);
-  const rightBranchX = useTransform(heroProgress, [0, 1], ["2%", "8%"]);
-  const swordY = useTransform(heroProgress, [0, 1], ["0%", "12%"]);
-  const swordRotate = useTransform(heroProgress, [0, 1], ["0deg", "4deg"]);
-  const heroTextY = useTransform(heroProgress, [0, 1], ["0%", "32%"]);
-  const heroTextOpacity = useTransform(heroProgress, [0, 0.62, 1], [1, 0.95, 0.2]);
-  const processHeadingBlur = useTransform(processProgress, [0, 0.5, 1], ["22px", "8px", "0px"]);
-  const processHeadingOpacity = useTransform(processProgress, [0, 0.3, 1], [0.18, 0.4, 1]);
-  const processHeadingScale = useTransform(processProgress, [0, 1], [0.94, 1]);
-  const dotScale = useSpring(useTransform(scrollYProgress, [0, 1], [1, 1.8]), {
+  const shurikenRotate = useTransform(heroProgress, [0, 1], ["0deg", "120deg"]);
+  const shurikenY = useTransform(heroProgress, [0, 1], ["0%", "12%"]);
+  const shurikenScale = useTransform(heroProgress, [0, 1], [1, 0.88]);
+  const ringY = useTransform(heroProgress, [0, 1], ["0%", "8%"]);
+  const tagY = useTransform(heroProgress, [0, 1], ["0%", "24%"]);
+  const tagOpacity = useTransform(heroProgress, [0, 0.68, 1], [1, 0.92, 0.2]);
+  const routeHeadingBlur = useTransform(routeProgress, [0, 0.5, 1], ["18px", "6px", "0px"]);
+  const routeHeadingOpacity = useTransform(routeProgress, [0, 0.3, 1], [0.18, 0.44, 1]);
+  const dotScale = useSpring(useTransform(scrollYProgress, [0, 1], [1, 1.7]), {
     stiffness: 180,
     damping: 20,
   });
 
-  const activeServiceData = services[activeService];
+  const activeReasonData = reasons[activeReason];
 
   return (
-    <main className={`${styles.page} ${yujiSyuku.variable}`} data-theme={darkMode ? "dark" : "light"}>
+    <main className={`${styles.page} ${yujiSyuku.variable}`}>
       <div className={styles.floatingActions}>
-        <button
+        <a className={styles.floatingButton} href="#find-us">
+          <span className={styles.floatingIcon}>⌖</span>
+          <span>Find us today</span>
+        </a>
+        <a
           className={styles.floatingButton}
-          type="button"
-          onClick={() => setDarkMode((current) => !current)}
+          href="https://instagram.com"
+          rel="noreferrer"
+          target="_blank"
         >
-          <span className={styles.floatingIcon}>◔</span>
-          <span>{darkMode ? "Light Mode" : "Dark Mode"}</span>
-        </button>
-        <a className={styles.floatingButton} href="#footer">
-          <span className={styles.floatingIcon}>◌</span>
-          <span>Use for Free</span>
+          <span className={styles.floatingIcon}>◎</span>
+          <span>Instagram</span>
         </a>
       </div>
 
       <motion.button
-        aria-label="Jump to works"
+        aria-label="Jump to menu"
         className={styles.progressDot}
-        onClick={() => scrollToId("works")}
+        onClick={() => scrollToId("menu")}
         style={{ scale: dotScale, x: "-50%" }}
         type="button"
       />
@@ -326,85 +309,110 @@ export default function Home() {
         <div className={styles.heroSticky}>
           <div className={styles.heroBackdrop}>
             <div className={styles.heroShade} />
-            <motion.img
-              alt="Cherry blossom branch"
-              className={`${styles.branch} ${styles.branchLeft}`}
-              src="https://framerusercontent.com/images/uMyzB2vazLLSrLxJ9rSIKlIoOE.png?width=1350&height=1824"
-              style={{ x: leftBranchX, y: leftBranchY }}
-            />
-            <motion.img
-              alt="Cherry blossom branch"
-              className={`${styles.branch} ${styles.branchRight}`}
-              src="https://framerusercontent.com/images/dPyScyfbJz1qfrXAN9tzKL0Zw.jpg?width=1350&height=1824"
-              style={{ x: rightBranchX, y: rightBranchY }}
-            />
-            <motion.img
-              alt="Kunai blade"
-              className={styles.kunaiBlade}
-              src="https://framerusercontent.com/images/XGAKtx7wLruLCS7j8Gx4CqvuVeI.png?width=230&height=1158"
-              style={{ rotate: swordRotate, x: "-50%", y: swordY }}
-            />
+            <motion.div className={styles.heroRing} style={{ x: "-50%", y: ringY }} />
+            <motion.div
+              className={styles.heroShuriken}
+              style={{ rotate: shurikenRotate, scale: shurikenScale, x: "-50%", y: shurikenY }}
+            >
+              <div className={styles.heroShurikenCore} />
+            </motion.div>
+            <div className={`${styles.heroFry} ${styles.heroFryOne}`} />
+            <div className={`${styles.heroFry} ${styles.heroFryTwo}`} />
+            <div className={`${styles.heroFry} ${styles.heroFryThree}`} />
+            <div className={`${styles.heroFry} ${styles.heroFryFour}`} />
+            <div className={styles.heroRadar}>
+              <span>Tokyo drop</span>
+              <span>Shuriken cut fries</span>
+              <span>Cashless friendly</span>
+            </div>
           </div>
 
-          <motion.div className={styles.heroText} style={{ opacity: heroTextOpacity, x: "-50%", y: heroTextY }}>
-            <p className={styles.heroMark}>KUNAI</p>
-            <h1 className={styles.heroTitle}>KUNAI</h1>
+          <motion.div className={styles.heroText} style={{ opacity: tagOpacity, x: "-50%", y: tagY }}>
+            <p className={styles.heroMark}>忍者のように見つけたくなる / discoverable street snack</p>
+            <h1 className={styles.heroTitle}>
+              NINJA <span>POTATO</span>
+            </h1>
+            <p className={styles.heroLead}>
+              Shuriken-shaped fries for travelers who want to find something playful, photogenic, and
+              unmistakably Japanese between landmarks.
+            </p>
             <div className={styles.heroTags}>
-              <span>Precision.</span>
-              <span>Focus.</span>
-              <span>Design.</span>
+              <span>Spot it.</span>
+              <span>Share it.</span>
+              <span>Crunch it.</span>
+            </div>
+            <div className={styles.heroActions}>
+              <a className={styles.primaryButton} href="#menu">
+                View menu
+              </a>
+              <a className={styles.secondaryButton} href="#find-us">
+                Find us today
+              </a>
             </div>
           </motion.div>
         </div>
       </section>
 
-      <section className={styles.introBand}>
+      <section className={styles.introBand} id="what-is">
         <Reveal className={styles.introBandInner}>
-          <p>
-            Design with shokunin spirit, mastery in every detail, precision in every motion. We refine, we
-            respect, we endure.
-          </p>
+          <p className={styles.sectionKicker}>WHAT IS NINJA POTATO?</p>
+          <div className={styles.whatIntro}>
+            <h2 className={styles.introHeading}>A street-food brand built around the joy of finding it.</h2>
+            <p className={styles.introCopy}>
+              NINJA POTATO is not just fries from a truck. It is a Tokyo souvenir moment you can eat: visible,
+              playful, and easy to recommend to the next traveler you meet.
+            </p>
+          </div>
+          <div className={styles.whatGrid}>
+            {whatCards.map((card) => (
+              <div className={styles.whatCard} key={card.title}>
+                <h3>{card.title}</h3>
+                <p>{card.description}</p>
+              </div>
+            ))}
+          </div>
         </Reveal>
       </section>
 
-      <section className={styles.worksSection} id="works">
+      <section className={styles.worksSection} id="menu">
         <Reveal className={styles.sectionIntro}>
-          <p className={styles.sectionKicker}>私たちの作品</p>
+          <p className={styles.sectionKicker}>MENU</p>
           <div className={styles.headingLine} />
           <div className={styles.headingRow}>
             <div>
-              <h2 className={styles.sectionHeading}>FORGED</h2>
-              <h2 className={styles.sectionHeading}>WORKS</h2>
+              <h2 className={styles.sectionHeading}>CRISPY</h2>
+              <h2 className={styles.sectionHeading}>LOADOUT</h2>
             </div>
-            <a className={styles.ghostButton} href="#footer">
-              View All Works
+            <a className={styles.ghostButton} href="#find-us">
+              Catch today&apos;s route
             </a>
           </div>
         </Reveal>
 
         <div className={styles.worksList}>
-          {works.map((work, index) => (
-            <Reveal amount={0.18} className={styles.workReveal} delay={index * 0.06} key={work.id}>
+          {menuItems.map((item, index) => (
+            <Reveal amount={0.18} className={styles.workReveal} delay={index * 0.06} key={item.id}>
               <motion.article
                 className={`${styles.workCard} ${index % 2 === 1 ? styles.workCardReverse : ""}`}
-                whileHover={{ y: -8 }}
                 transition={{ duration: 0.35, ease: "easeOut" }}
+                whileHover={{ y: -8 }}
               >
                 <div className={styles.workCopy}>
                   <div className={styles.workMeta}>
-                    <span>{work.japanese}</span>
-                    <span>{work.meta}</span>
+                    <span>{item.japanese}</span>
+                    <span>{item.meta}</span>
+                    <span>{item.price}</span>
                   </div>
-                  <h3>{work.title}</h3>
-                  <p>{work.description}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
                 </div>
                 <div className={styles.workVisual}>
-                  <img alt={work.title} className={styles.workPrimaryImage} loading="lazy" src={work.primaryImage} />
+                  <img alt={item.title} className={styles.workPrimaryImage} loading="lazy" src={item.primaryImage} />
                   <img
-                    alt={`${work.title} detail`}
+                    alt={`${item.title} detail`}
                     className={styles.workSecondaryImage}
                     loading="lazy"
-                    src={work.secondaryImage}
+                    src={item.secondaryImage}
                   />
                 </div>
               </motion.article>
@@ -413,59 +421,56 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.processSection} id="process" ref={processRef}>
+      <section className={styles.processSection} id="find-us" ref={routeRef}>
         <motion.div
           className={styles.processBackdropTitle}
-          style={{
-            filter: processHeadingBlur,
-            opacity: processHeadingOpacity,
-            scale: processHeadingScale,
-          }}
+          style={{ filter: routeHeadingBlur, opacity: routeHeadingOpacity }}
         >
-          THE PROCESS
+          FIND US TODAY
         </motion.div>
 
         <div className={styles.processInner}>
-          {processSteps.map((step, index) => (
-            <Reveal amount={0.2} className={styles.processItem} delay={index * 0.08} key={step.english}>
-              <div className={styles.processIndex}>{String(index + 1).padStart(2, "0")}</div>
+          {routeStops.map((stop, index) => (
+            <Reveal amount={0.2} className={styles.processItem} delay={index * 0.08} key={stop.area}>
+              <div className={styles.processIndex}>{stop.time}</div>
               <div className={styles.processContent}>
                 <div className={styles.processTitleGroup}>
-                  <p className={styles.processJapanese}>{step.japanese}</p>
-                  <h3>{step.english}</h3>
+                  <p className={styles.processJapanese}>本日のルート</p>
+                  <h3>{stop.area}</h3>
+                  <p className={styles.findMeta}>{stop.note}</p>
                 </div>
-                <p className={styles.processDescription}>{step.description}</p>
+                <p className={styles.processDescription}>{stop.description}</p>
               </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section className={styles.servicesSection} id="services">
+      <section className={styles.servicesSection} id="why">
         <Reveal className={styles.sectionIntro}>
-          <p className={styles.sectionKicker}>当社のサービス</p>
+          <p className={styles.sectionKicker}>WHY PEOPLE LOVE IT</p>
           <div className={styles.headingRow}>
             <div>
-              <h2 className={styles.sectionHeading}>SILENT</h2>
-              <h2 className={styles.sectionHeading}>SKILL</h2>
+              <h2 className={styles.sectionHeading}>WHY IT</h2>
+              <h2 className={styles.sectionHeading}>WORKS</h2>
             </div>
           </div>
         </Reveal>
 
         <div className={styles.servicesPanel}>
           <div className={styles.servicesList}>
-            {services.map((service, index) => (
+            {reasons.map((reason, index) => (
               <button
-                className={`${styles.serviceButton} ${index === activeService ? styles.serviceButtonActive : ""}`}
-                key={service.title}
-                onFocus={() => setActiveService(index)}
-                onMouseEnter={() => setActiveService(index)}
+                className={`${styles.serviceButton} ${index === activeReason ? styles.serviceButtonActive : ""}`}
+                key={reason.title}
+                onFocus={() => setActiveReason(index)}
+                onMouseEnter={() => setActiveReason(index)}
                 type="button"
               >
-                <span className={styles.serviceNumber}>{service.number}</span>
+                <span className={styles.serviceNumber}>{reason.number}</span>
                 <span className={styles.serviceBody}>
-                  <strong>{service.title}</strong>
-                  <span>{service.description}</span>
+                  <strong>{reason.title}</strong>
+                  <span>{reason.description}</span>
                 </span>
               </button>
             ))}
@@ -478,13 +483,14 @@ export default function Home() {
                 className={styles.servicePreviewInner}
                 exit={{ opacity: 0, y: 24 }}
                 initial={{ opacity: 0, y: 24 }}
-                key={activeServiceData.title}
+                key={activeReasonData.title}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               >
-                <img alt={activeServiceData.title} loading="lazy" src={activeServiceData.image} />
+                <img alt={activeReasonData.title} loading="lazy" src={activeReasonData.image} />
                 <div className={styles.servicePreviewCopy}>
-                  <h3>{activeServiceData.title}</h3>
-                  <p>{activeServiceData.description}</p>
+                  <p className={styles.previewEyebrow}>Why travelers talk about it</p>
+                  <h3>{activeReasonData.title}</h3>
+                  <p>{activeReasonData.detail}</p>
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -492,40 +498,41 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.reviewsSection} id="reviews">
+      <section className={styles.reviewsSection} id="gallery">
         <Reveal className={styles.sectionIntro}>
-          <h2 className={styles.sectionHeading}>REVIEWS</h2>
+          <p className={styles.sectionKicker}>GALLERY / INSTAGRAM</p>
+          <h2 className={styles.sectionHeading}>STREET PROOF</h2>
         </Reveal>
 
         <div className={styles.reviewGrid}>
           <Reveal className={`${styles.reviewCard} ${styles.reviewStatCard}`} amount={0.22}>
-            <p className={styles.reviewScore}>4.8</p>
-            <p className={styles.reviewScale}>/5</p>
+            <p className={styles.reviewScore}>@</p>
+            <p className={styles.reviewScale}>ninjapotato.jp</p>
             <p className={styles.reviewStatCopy}>
-              Over 122 projects crafted to drive measurable impact and real growth for businesses.
+              Follow the route, save the drop, and tag the fries you found before your train leaves.
             </p>
-            <p className={styles.reviewStatNumber}>82+</p>
-            <p className={styles.reviewStatLabel}>Trusted Worldwide</p>
+            <p className={styles.reviewStatNumber}>#FindTheStar</p>
+            <p className={styles.reviewStatLabel}>#TokyoSnackQuest</p>
           </Reveal>
 
-          {reviews.map((review, index) => (
-            <Reveal className={styles.reviewCard} delay={index * 0.04} key={review.name}>
-              <p className={styles.reviewQuote}>{review.quote}</p>
-              <div className={styles.reviewAuthor}>
-                <strong>{review.name}</strong>
-                <span>{review.role}</span>
+          {galleryItems.map((item, index) => (
+            <Reveal className={`${styles.reviewCard} ${styles.galleryCard}`} delay={index * 0.04} key={item.title}>
+              <img alt={item.title} className={styles.galleryImage} loading="lazy" src={item.image} />
+              <div className={styles.galleryCopy}>
+                <strong>{item.title}</strong>
+                <span>{item.caption}</span>
               </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section className={styles.faqSection} id="clarity">
+      <section className={styles.faqSection} id="faq">
         <Reveal className={styles.sectionIntro}>
-          <p className={styles.sectionKicker}>よくある明快さ</p>
+          <p className={styles.sectionKicker}>FAQ</p>
           <div>
-            <h2 className={styles.sectionHeading}>COMMON</h2>
-            <h2 className={styles.sectionHeading}>CLARITY</h2>
+            <h2 className={styles.sectionHeading}>ASK THE</h2>
+            <h2 className={styles.sectionHeading}>NINJA</h2>
           </div>
         </Reveal>
 
@@ -560,38 +567,59 @@ export default function Home() {
       </section>
 
       <footer className={styles.footer} id="footer">
+        <div className={styles.ctaPanel}>
+          <div className={styles.ctaCopy}>
+            <p className={styles.ctaEyebrow}>EVENT BOOKING / FINAL CTA</p>
+            <h2>Bring the truck to your next crowd magnet.</h2>
+            <p>
+              NINJA POTATO can pop up at festivals, hotel activations, tourism campaigns, and launch events that
+              need something easy to notice and easy to remember.
+            </p>
+          </div>
+          <div className={styles.ctaActions}>
+            <a className={styles.primaryButton} href="mailto:hello@ninjapotato.jp">
+              Book the truck
+            </a>
+            <a className={styles.secondaryButton} href="#find-us">
+              Check today&apos;s route
+            </a>
+            <div className={styles.ctaTags}>
+              <span>Night markets</span>
+              <span>Hotel activations</span>
+              <span>Tourism events</span>
+              <span>Brand launches</span>
+            </div>
+          </div>
+        </div>
+
         <div className={styles.footerInner}>
           <div className={styles.footerBrand}>
-            <p>ク ナ イ</p>
-            <span>KUNAI</span>
+            <p>NINJA POTATO</p>
+            <span>midnight ninja + golden potato</span>
           </div>
 
           <div className={styles.footerLinks}>
             <div>
-              <a href="#hero">Home</a>
-              <a href="#works">Works</a>
-              <a href="#process">Process</a>
-              <a href="#services">Services</a>
+              <a href="#hero">Hero</a>
+              <a href="#what-is">What is NINJA POTATO?</a>
+              <a href="#menu">Menu</a>
+              <a href="#find-us">Find us today</a>
             </div>
             <div>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer">
+              <a href="#why">Why people love it</a>
+              <a href="#gallery">Gallery / Instagram</a>
+              <a href="#faq">FAQ</a>
+              <a href="mailto:hello@ninjapotato.jp">Event booking</a>
+            </div>
+            <div>
+              <a href="https://instagram.com" rel="noreferrer" target="_blank">
                 Instagram
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer">
-                LinkedIn
+              <a href="https://maps.google.com" rel="noreferrer" target="_blank">
+                Maps
               </a>
-              <a href="https://x.com" target="_blank" rel="noreferrer">
-                X (Twitter)
-              </a>
-              <a href="https://framer.com" target="_blank" rel="noreferrer">
-                Framer
-              </a>
-            </div>
-            <div>
-              <a href="#clarity">Terms &amp; Condition</a>
-              <a href="#clarity">Privacy Policy</a>
-              <a href="#footer">Contact</a>
-              <a href="#hero">404</a>
+              <a href="mailto:hello@ninjapotato.jp">hello@ninjapotato.jp</a>
+              <a href="#hero">Back to top</a>
             </div>
           </div>
         </div>
@@ -603,10 +631,8 @@ export default function Home() {
         </div>
 
         <div className={styles.footerMeta}>
-          <p>
-            Template built by <strong>Hamzah</strong> in <strong>Framer</strong>
-          </p>
-          <p>© 2026 Kunai. All rights reserved.</p>
+          <p>Designed as a discoverable snack brand for visitors exploring Japan.</p>
+          <p>© 2026 NINJA POTATO. All rights reserved.</p>
         </div>
       </footer>
     </main>

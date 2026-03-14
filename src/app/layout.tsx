@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kunai Faithful Clone",
-  description: "A Next.js TypeScript recreation of the Kunai Framer template.",
+  title: "NINJA POTATO | Discoverable Shuriken Fries in Tokyo",
+  description:
+    "A visitor-focused pop-up food truck site for NINJA POTATO, the shuriken-shaped fries brand built around discoverable street-snack moments.",
 };
 
 export default function RootLayout({
